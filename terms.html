@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termos de Serviço — Munhoz Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0d0f14;
+      --surface:  #13161e;
+      --border:   #1e2230;
+      --accent:   #5865f2;
+      --accent2:  #4752c4;
+      --text:     #e4e6f0;
+      --muted:    #7b80a0;
+      --tag-bg:   #1b1e2e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.75;
+    }
+
+    /* ── Noise overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Glow blob ── */
+    body::after {
+      content: '';
+      position: fixed;
+      width: 600px; height: 600px;
+      top: -100px; left: -100px;
+      background: radial-gradient(circle, rgba(88,101,242,.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,15,20,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .02em;
+    }
+    .logo-text span { color: var(--accent); }
+    .header-badge {
+      margin-left: auto;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: .2rem .8rem;
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    /* ── Layout ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ── Sidebar ── */
+    aside {
+      position: sticky;
+      top: 84px;
+    }
+    .sidebar-label {
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .75rem;
+      font-weight: 500;
+    }
+    .sidebar-nav { list-style: none; }
+    .sidebar-nav li + li { margin-top: .15rem; }
+    .sidebar-nav a {
+      display: block;
+      padding: .4rem .75rem;
+      border-radius: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .85rem;
+      transition: background .15s, color .15s;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      background: var(--tag-bg);
+      color: var(--text);
+      border-left-color: var(--accent);
+    }
+    .sidebar-footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .sidebar-footer p {
+      font-size: .75rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .sidebar-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .sidebar-footer a:hover { text-decoration: underline; }
+
+    /* ── Main content ── */
+    main {}
+
+    .hero {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(88,101,242,.15);
+      border: 1px solid rgba(88,101,242,.3);
+      border-radius: 999px;
+      padding: .25rem .85rem;
+      font-size: .75rem;
+      color: #a0a9f8;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: .75rem;
+    }
+    .hero-meta {
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    .hero-meta strong { color: var(--text); font-weight: 500; }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 90px;
+    }
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    h2 .num {
+      width: 28px; height: 28px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .72rem;
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    p {
+      color: #b0b5cc;
+      font-size: .92rem;
+      margin-bottom: .85rem;
+    }
+    ul {
+      list-style: none;
+      margin-bottom: .85rem;
+    }
+    ul li {
+      color: #b0b5cc;
+      font-size: .92rem;
+      padding: .35rem 0 .35rem 1.4rem;
+      position: relative;
+    }
+    ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ── Info box ── */
+    .infobox {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: .9rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .infobox p { margin: 0; color: #9ea6c4; font-size: .87rem; }
+    .infobox strong { color: var(--text); }
+
+    /* ── Divider ── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+    }
+    footer p { font-size: .78rem; color: var(--muted); margin: 0; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .page { grid-template-columns: 1fr; }
+      aside { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-icon">🎟️</div>
+      <span class="logo-text">Munhoz <span>Tickets</span></span>
+      <span class="header-badge">v2.1.0</span>
+    </div>
+  </header>
+
+  <div class="page">
+    <aside>
+      <p class="sidebar-label">Navegação</p>
+      <ul class="sidebar-nav">
+        <li><a href="#aceitacao">1. Aceitação</a></li>
+        <li><a href="#descricao">2. Descrição do Serviço</a></li>
+        <li><a href="#uso-permitido">3. Uso Permitido</a></li>
+        <li><a href="#uso-proibido">4. Uso Proibido</a></li>
+        <li><a href="#dados">5. Dados Armazenados</a></li>
+        <li><a href="#responsabilidade">6. Responsabilidade</a></li>
+        <li><a href="#modificacoes">7. Modificações</a></li>
+        <li><a href="#rescisao">8. Rescisão</a></li>
+        <li><a href="#contato">9. Contato</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <p>Última atualização:<br><strong style="color:var(--text)">Junho de 2026</strong></p>
+        <p style="margin-top:.75rem"><a href="privacy.html">→ Política de Privacidade</a></p>
+      </div>
+    </aside>
+
+    <main>
+      <div class="hero">
+        <span class="hero-tag">Documento Legal</span>
+        <h1>Termos de Serviço</h1>
+        <p class="hero-meta">
+          Válido para o bot <strong>Munhoz Tickets</strong> no Discord &nbsp;·&nbsp;
+          Atualizado em <strong>Junho de 2026</strong>
+        </p>
+      </div>
+
+      <section class="section" id="aceitacao">
+        <h2><span class="num">1</span> Aceitação dos Termos</h2>
+        <p>
+          Ao adicionar o bot <strong>Munhoz Tickets</strong> ao seu servidor do Discord ou ao interagir com qualquer um de seus recursos, você concorda em ficar vinculado a estes Termos de Serviço. Caso não concorde com estes termos, por favor, não utilize o bot.
+        </p>
+        <p>
+          O uso contínuo do serviço após qualquer alteração nos Termos constitui sua aceitação dos novos termos.
+        </p>
+      </section>
+
+      <section class="section" id="descricao">
+        <h2><span class="num">2</span> Descrição do Serviço</h2>
+        <p>
+          O <strong>Munhoz Tickets</strong> é um bot para Discord desenvolvido para fornecer sistemas de suporte via tickets dentro de servidores. Seus principais recursos incluem:
+        </p>
+        <ul>
+          <li>Criação e gerenciamento de tickets de suporte por categoria</li>
+          <li>Painel de configuração para administradores (<code>/config-ticket</code>)</li>
+          <li>Geração de transcrições em HTML e texto ao fechar tickets</li>
+          <li>Painel de controle para equipe de staff dentro dos tickets</li>
+          <li>Suporte a categorias personalizadas (Suporte Geral, Reembolso, Vagas, etc.)</li>
+        </ul>
+        <div class="infobox">
+          <p>O serviço é fornecido <strong>gratuitamente</strong> e pode ser descontinuado ou modificado a qualquer momento sem aviso prévio.</p>
+        </div>
+      </section>
+
+      <section class="section" id="uso-permitido">
+        <h2><span class="num">3</span> Uso Permitido</h2>
+        <p>Ao utilizar o Munhoz Tickets, você concorda em:</p>
+        <ul>
+          <li>Utilizar o bot apenas para fins legítimos de suporte e atendimento</li>
+          <li>Respeitar os <a href="https://discord.com/terms" target="_blank" style="color:var(--accent)">Termos de Serviço do Discord</a> e todas as diretrizes da plataforma</li>
+          <li>Não interferir ou interromper o funcionamento do bot ou dos serviços relacionados</li>
+          <li>Ser responsável por todo o conteúdo gerado no seu servidor através do bot</li>
+          <li>Manter as configurações do bot de forma responsável e segura</li>
+        </ul>
+      </section>
+
+      <section class="section" id="uso-proibido">
+        <h2><span class="num">4</span> Uso Proibido</h2>
+        <p>É expressamente proibido utilizar o Munhoz Tickets para:</p>
+        <ul>
+          <li>Assédio, intimidação ou abuso de outros usuários</li>
+          <li>Distribuição de conteúdo ilegal, difamatório ou prejudicial</li>
+          <li>Spam ou uso abusivo do sistema de tickets</li>
+          <li>Tentativas de explorar vulnerabilidades ou realizar engenharia reversa do bot</li>
+          <li>Coletar dados de outros usuários sem consentimento</li>
+          <li>Qualquer atividade que viole leis locais, estaduais, nacionais ou internacionais</li>
+        </ul>
+        <div class="infobox">
+          <p><strong>Violações</strong> podem resultar no <strong>banimento permanente</strong> do acesso ao bot sem aviso prévio.</p>
+        </div>
+      </section>
+
+      <section class="section" id="dados">
+        <h2><span class="num">5</span> Dados Armazenados</h2>
+        <p>
+          Para o funcionamento do sistema de tickets, o bot armazena localmente as seguintes informações de configuração por servidor:
+        </p>
+        <ul>
+          <li>ID do servidor (Guild ID) e configurações do painel de tickets</li>
+          <li>IDs dos canais e categorias configuradas pelo administrador</li>
+          <li>IDs dos tickets abertos e IDs dos usuários que os abriram</li>
+          <li>Configurações de aparência (cores, títulos, descrições)</li>
+        </ul>
+        <p>
+          Nenhuma mensagem privada ou conteúdo das conversas é armazenado permanentemente, exceto as transcrições geradas ao fechar um ticket, que são enviadas ao canal de log configurado pelo administrador do servidor.
+        </p>
+        <p>
+          Para mais informações, consulte nossa <a href="privacy.html" style="color:var(--accent)">Política de Privacidade</a>.
+        </p>
+      </section>
+
+      <section class="section" id="responsabilidade">
+        <h2><span class="num">6</span> Limitação de Responsabilidade</h2>
+        <p>
+          O bot é fornecido "como está" (<em>as is</em>), sem garantias de qualquer tipo. Não nos responsabilizamos por:
+        </p>
+        <ul>
+          <li>Perda de dados causada por instabilidades ou interrupções do Discord</li>
+          <li>Danos diretos, indiretos ou consequentes resultantes do uso do bot</li>
+          <li>Conteúdo publicado por usuários dentro dos tickets do seu servidor</li>
+          <li>Interrupções de serviço causadas por manutenção ou falhas técnicas</li>
+        </ul>
+        <p>
+          Os administradores de servidor são inteiramente responsáveis pelo uso do bot em seu servidor e pelo cumprimento destas regras por seus membros.
+        </p>
+      </section>
+
+      <section class="section" id="modificacoes">
+        <h2><span class="num">7</span> Modificações dos Termos</h2>
+        <p>
+          Reservamo-nos o direito de modificar estes Termos de Serviço a qualquer momento. As alterações entram em vigor imediatamente após a publicação nesta página. Recomendamos que você revise estes termos periodicamente.
+        </p>
+        <p>
+          O uso continuado do bot após as modificações constitui aceitação dos novos termos.
+        </p>
+      </section>
+
+      <section class="section" id="rescisao">
+        <h2><span class="num">8</span> Rescisão</h2>
+        <p>
+          Podemos encerrar ou suspender o acesso ao bot imediatamente, sem aviso prévio, por qualquer razão, incluindo violação destes Termos. Você pode remover o bot do seu servidor a qualquer momento pelo painel de configurações do Discord.
+        </p>
+      </section>
+
+      <section class="section" id="contato">
+        <h2><span class="num">9</span> Contato</h2>
+        <p>
+          Para dúvidas, sugestões ou problemas relacionados a estes Termos de Serviço, entre em contato conosco através do servidor oficial do Discord:
+        </p>
+        <div class="infobox">
+          <p>
+            🔗 <strong>Servidor oficial:</strong>
+            <a href="https://discord.gg/munhozsystems" target="_blank" style="color:var(--accent)">discord.gg/munhozsystems</a>
+          </p>
+        </div>
+      </section>
+
+      <hr />
+      <p style="font-size:.82rem; color:var(--muted); text-align:center">
+        Ao usar o Munhoz Tickets, você confirma que leu, compreendeu e concorda com estes Termos de Serviço.<br>
+        <a href="privacy.html" style="color:var(--accent)">Política de Privacidade</a>
+      </p>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2026 Munhoz Systems &nbsp;·&nbsp; <a href="https://discord.gg/munhozsystems" target="_blank">discord.gg/munhozsystems</a> &nbsp;·&nbsp; <a href="privacy.html">Política de Privacidade</a></p>
+  </footer>
+
+  <script>
+    // Highlight active sidebar link on scroll
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.sidebar-nav a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('active'));
+          const link = document.querySelector(`.sidebar-nav a[href="#${entry.target.id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>

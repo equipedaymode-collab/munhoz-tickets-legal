@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Munhoz Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0d0f14;
+      --surface:  #13161e;
+      --border:   #1e2230;
+      --accent:   #5865f2;
+      --accent2:  #4752c4;
+      --text:     #e4e6f0;
+      --muted:    #7b80a0;
+      --tag-bg:   #1b1e2e;
+      --green:    #23a55a;
+      --green-bg: rgba(35,165,90,.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.75;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      width: 600px; height: 600px;
+      top: -100px; right: -100px;
+      background: radial-gradient(circle, rgba(35,165,90,.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,15,20,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .02em;
+    }
+    .logo-text span { color: var(--accent); }
+    .header-badge {
+      margin-left: auto;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: .2rem .8rem;
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    /* ── Layout ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ── Sidebar ── */
+    aside {
+      position: sticky;
+      top: 84px;
+    }
+    .sidebar-label {
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .75rem;
+      font-weight: 500;
+    }
+    .sidebar-nav { list-style: none; }
+    .sidebar-nav li + li { margin-top: .15rem; }
+    .sidebar-nav a {
+      display: block;
+      padding: .4rem .75rem;
+      border-radius: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .85rem;
+      transition: background .15s, color .15s;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      background: var(--tag-bg);
+      color: var(--text);
+      border-left-color: var(--accent);
+    }
+    .sidebar-footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .sidebar-footer p { font-size: .75rem; color: var(--muted); line-height: 1.5; }
+    .sidebar-footer a { color: var(--accent); text-decoration: none; }
+    .sidebar-footer a:hover { text-decoration: underline; }
+
+    /* ── Hero ── */
+    .hero {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(35,165,90,.12);
+      border: 1px solid rgba(35,165,90,.25);
+      border-radius: 999px;
+      padding: .25rem .85rem;
+      font-size: .75rem;
+      color: #5dde90;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: .75rem;
+    }
+    .hero-meta {
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    .hero-meta strong { color: var(--text); font-weight: 500; }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 90px;
+    }
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    h2 .num {
+      width: 28px; height: 28px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .72rem;
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    p { color: #b0b5cc; font-size: .92rem; margin-bottom: .85rem; }
+    ul { list-style: none; margin-bottom: .85rem; }
+    ul li {
+      color: #b0b5cc;
+      font-size: .92rem;
+      padding: .35rem 0 .35rem 1.4rem;
+      position: relative;
+    }
+    ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ── Info / Green box ── */
+    .infobox {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: .9rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .infobox p { margin: 0; color: #9ea6c4; font-size: .87rem; }
+    .infobox strong { color: var(--text); }
+
+    .greenbox {
+      background: var(--green-bg);
+      border: 1px solid rgba(35,165,90,.2);
+      border-left: 3px solid var(--green);
+      border-radius: 0 8px 8px 0;
+      padding: .9rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .greenbox p { margin: 0; color: #9ea6c4; font-size: .87rem; }
+    .greenbox strong { color: #5dde90; }
+
+    /* ── Data table ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      font-size: .87rem;
+    }
+    .data-table th {
+      background: var(--tag-bg);
+      color: var(--muted);
+      text-align: left;
+      padding: .6rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 500;
+      font-size: .78rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .data-table td {
+      padding: .65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: #b0b5cc;
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table td:first-child { color: var(--text); font-weight: 500; }
+
+    /* ── Divider ── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+    }
+    footer p { font-size: .78rem; color: var(--muted); margin: 0; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .page { grid-template-columns: 1fr; }
+      aside { display: none; }
+      .data-table { font-size: .8rem; }
+      .data-table th, .data-table td { padding: .5rem .75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-icon">🎟️</div>
+      <span class="logo-text">Munhoz <span>Tickets</span></span>
+      <span class="header-badge">v2.1.0</span>
+    </div>
+  </header>
+
+  <div class="page">
+    <aside>
+      <p class="sidebar-label">Navegação</p>
+      <ul class="sidebar-nav">
+        <li><a href="#introducao">1. Introdução</a></li>
+        <li><a href="#coleta">2. Dados Coletados</a></li>
+        <li><a href="#uso-dados">3. Uso dos Dados</a></li>
+        <li><a href="#armazenamento">4. Armazenamento</a></li>
+        <li><a href="#compartilhamento">5. Compartilhamento</a></li>
+        <li><a href="#retencao">6. Retenção</a></li>
+        <li><a href="#direitos">7. Seus Direitos</a></li>
+        <li><a href="#cookies">8. Terceiros</a></li>
+        <li><a href="#menores">9. Menores de Idade</a></li>
+        <li><a href="#alteracoes">10. Alterações</a></li>
+        <li><a href="#contato">11. Contato</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <p>Última atualização:<br><strong style="color:var(--text)">Junho de 2026</strong></p>
+        <p style="margin-top:.75rem"><a href="terms.html">→ Termos de Serviço</a></p>
+      </div>
+    </aside>
+
+    <main>
+      <div class="hero">
+        <span class="hero-tag">Documento Legal</span>
+        <h1>Política de Privacidade</h1>
+        <p class="hero-meta">
+          Válido para o bot <strong>Munhoz Tickets</strong> no Discord &nbsp;·&nbsp;
+          Atualizado em <strong>Junho de 2026</strong>
+        </p>
+      </div>
+
+      <section class="section" id="introducao">
+        <h2><span class="num">1</span> Introdução</h2>
+        <p>
+          Esta Política de Privacidade descreve como o bot <strong>Munhoz Tickets</strong> coleta, usa, armazena e protege as informações dos usuários e servidores que utilizam o serviço no Discord.
+        </p>
+        <p>
+          Ao utilizar o bot, você concorda com as práticas descritas neste documento. Esta política complementa os <a href="terms.html" style="color:var(--accent)">Termos de Serviço</a> e as <a href="https://discord.com/privacy" target="_blank" style="color:var(--accent)">Políticas de Privacidade do Discord</a>.
+        </p>
+        <div class="greenbox">
+          <p><strong>Nosso compromisso:</strong> coletamos apenas os dados estritamente necessários para o funcionamento do bot e nunca vendemos ou compartilhamos suas informações com terceiros.</p>
+        </div>
+      </section>
+
+      <section class="section" id="coleta">
+        <h2><span class="num">2</span> Dados Coletados</h2>
+        <p>O Munhoz Tickets coleta e armazena apenas os seguintes dados, necessários para seu funcionamento:</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dado</th>
+              <th>Tipo</th>
+              <th>Motivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ID do Servidor (Guild ID)</td>
+              <td>Identificador</td>
+              <td>Separar configurações por servidor</td>
+            </tr>
+            <tr>
+              <td>ID do Canal de Painel</td>
+              <td>Identificador</td>
+              <td>Localizar o painel de tickets</td>
+            </tr>
+            <tr>
+              <td>IDs de canais/categorias configurados</td>
+              <td>Identificador</td>
+              <td>Roteamento correto dos tickets</td>
+            </tr>
+            <tr>
+              <td>ID do usuário que abriu o ticket</td>
+              <td>Identificador</td>
+              <td>Evitar tickets duplicados; controle de acesso</td>
+            </tr>
+            <tr>
+              <td>ID do ticket (canal ou thread)</td>
+              <td>Identificador</td>
+              <td>Gerenciar tickets abertos</td>
+            </tr>
+            <tr>
+              <td>Configurações de aparência (cor, título, descrição)</td>
+              <td>Texto/Cor</td>
+              <td>Personalização do painel pelo administrador</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="infobox">
+          <p><strong>Não coletamos:</strong> senhas, e-mails, mensagens privadas, conteúdo de conversas, dados financeiros ou qualquer informação pessoal identificável além dos IDs do Discord.</p>
+        </div>
+      </section>
+
+      <section class="section" id="uso-dados">
+        <h2><span class="num">3</span> Uso dos Dados</h2>
+        <p>Os dados coletados são utilizados exclusivamente para:</p>
+        <ul>
+          <li>Criar, gerenciar e fechar tickets de suporte dentro do servidor</li>
+          <li>Exibir o painel de atendimento com as configurações definidas pelo administrador</li>
+          <li>Impedir a abertura de tickets duplicados pelo mesmo usuário</li>
+          <li>Gerar transcrições (logs) dos tickets ao serem encerrados</li>
+          <li>Manter as configurações personalizadas do servidor entre reinicializações</li>
+        </ul>
+      </section>
+
+      <section class="section" id="armazenamento">
+        <h2><span class="num">4</span> Armazenamento dos Dados</h2>
+        <p>
+          Todos os dados são armazenados localmente no servidor de hospedagem do bot em um arquivo <code>database.json</code>, sem uso de bancos de dados externos ou serviços na nuvem de terceiros.
+        </p>
+        <ul>
+          <li>Os dados são protegidos pelo ambiente de hospedagem utilizado</li>
+          <li>Não há transmissão de dados para servidores externos além da API do Discord</li>
+          <li>Transcrições de tickets são enviadas diretamente ao canal de log configurado no servidor Discord — não são armazenadas pelo bot após o envio</li>
+        </ul>
+        <div class="infobox">
+          <p>O bot se comunica apenas com a <strong>API oficial do Discord</strong> para seu funcionamento.</p>
+        </div>
+      </section>
+
+      <section class="section" id="compartilhamento">
+        <h2><span class="num">5</span> Compartilhamento de Dados</h2>
+        <p>
+          Não compartilhamos, vendemos, alugamos ou divulgamos seus dados a terceiros, com exceção das seguintes situações:
+        </p>
+        <ul>
+          <li><strong>API do Discord:</strong> toda comunicação do bot passa pela API oficial do Discord, sujeita à <a href="https://discord.com/privacy" target="_blank" style="color:var(--accent)">Política de Privacidade do Discord</a></li>
+          <li><strong>Exigências legais:</strong> quando exigido por lei ou ordem judicial válida</li>
+        </ul>
+      </section>
+
+      <section class="section" id="retencao">
+        <h2><span class="num">6</span> Retenção dos Dados</h2>
+        <p>Os dados são retidos enquanto:</p>
+        <ul>
+          <li>O bot permanecer no servidor do Discord</li>
+          <li>Os tickets associados estiverem ativos</li>
+        </ul>
+        <p>
+          Após a remoção do bot do servidor, os dados de configuração daquele servidor podem ser excluídos mediante solicitação. Tickets fechados não são armazenados pelo bot após a geração da transcrição.
+        </p>
+      </section>
+
+      <section class="section" id="direitos">
+        <h2><span class="num">7</span> Seus Direitos</h2>
+        <p>Como usuário, você tem o direito de:</p>
+        <ul>
+          <li><strong>Acesso:</strong> solicitar quais dados do seu servidor estão armazenados</li>
+          <li><strong>Correção:</strong> solicitar a correção de dados incorretos via as próprias configurações do bot</li>
+          <li><strong>Exclusão:</strong> solicitar a exclusão dos dados do seu servidor removendo o bot ou entrando em contato conosco</li>
+          <li><strong>Portabilidade:</strong> os administradores podem exportar suas configurações diretamente pelo arquivo de banco de dados</li>
+        </ul>
+        <div class="greenbox">
+          <p>Para exercer qualquer um desses direitos, entre em contato pelo <strong><a href="https://discord.gg/munhozsystems" target="_blank" style="color:#5dde90">servidor oficial</a></strong>.</p>
+        </div>
+      </section>
+
+      <section class="section" id="cookies">
+        <h2><span class="num">8</span> Serviços de Terceiros</h2>
+        <p>O Munhoz Tickets utiliza as seguintes bibliotecas e serviços:</p>
+        <ul>
+          <li><strong>Discord.js</strong> — biblioteca para interação com a API do Discord</li>
+          <li><strong>discord-html-transcripts</strong> — geração de transcrições em HTML dos tickets</li>
+          <li><strong>API do Discord</strong> — plataforma base do serviço</li>
+        </ul>
+        <p>
+          Cada um desses serviços possui suas próprias políticas de privacidade. Recomendamos que você as revise para entender como seus dados são tratados pela plataforma Discord.
+        </p>
+      </section>
+
+      <section class="section" id="menores">
+        <h2><span class="num">9</span> Menores de Idade</h2>
+        <p>
+          O Munhoz Tickets é um serviço destinado ao uso dentro do Discord, que exige que seus usuários tenham pelo menos 13 anos de idade (ou a idade mínima exigida em sua região). Não coletamos intencionalmente dados de menores de idade.
+        </p>
+        <p>
+          Se você acredita que um menor de idade está usando o bot de forma indevida, entre em contato conosco imediatamente.
+        </p>
+      </section>
+
+      <section class="section" id="alteracoes">
+        <h2><span class="num">10</span> Alterações nesta Política</h2>
+        <p>
+          Podemos atualizar esta Política de Privacidade periodicamente. Quaisquer alterações serão publicadas nesta página com a data de atualização revisada. O uso continuado do bot após as alterações constitui sua aceitação da nova política.
+        </p>
+      </section>
+
+      <section class="section" id="contato">
+        <h2><span class="num">11</span> Contato</h2>
+        <p>
+          Para dúvidas, solicitações de exclusão de dados ou qualquer questão relacionada a esta Política de Privacidade, entre em contato pelo servidor oficial:
+        </p>
+        <div class="infobox">
+          <p>
+            🔗 <strong>Servidor oficial:</strong>
+            <a href="https://discord.gg/munhozsystems" target="_blank" style="color:var(--accent)">discord.gg/munhozsystems</a>
+          </p>
+        </div>
+      </section>
+
+      <hr />
+      <p style="font-size:.82rem; color:var(--muted); text-align:center">
+        Esta política entra em vigor a partir de Junho de 2026.<br>
+        <a href="terms.html" style="color:var(--accent)">Termos de Serviço</a>
+      </p>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2026 Munhoz Systems &nbsp;·&nbsp; <a href="https://discord.gg/munhozsystems" target="_blank">discord.gg/munhozsystems</a> &nbsp;·&nbsp; <a href="terms.html">Termos de Serviço</a></p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.sidebar-nav a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('active'));
+          const link = document.querySelector(`.sidebar-nav a[href="#${entry.target.id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
